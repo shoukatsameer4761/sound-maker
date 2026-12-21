@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Monster Maker",
+    "slug": "monster-builder",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "backgroundColor": "#FFF8E8",
+    "androidStatusBar": { "barStyle": "dark-content", "backgroundColor": "#FFF8E8", "translucent": false },
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.monstermaker.game"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8E8",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.monstermaker.game"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      ["expo-audio", { "recordAudioAndroid": false, "enableBackgroundPlayback": false, "enableBackgroundRecording": false }],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFF8E8",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}

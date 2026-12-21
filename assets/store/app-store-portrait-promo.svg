@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="2796" viewBox="0 0 1290 2796">
+  <rect width="1290" height="2796" fill="#FFF8E8"/>
+  <circle cx="1100" cy="470" r="260" fill="#DCCBFF"/><circle cx="180" cy="1990" r="200" fill="#FFD166"/>
+  <text x="645" y="260" text-anchor="middle" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="900" font-size="108" fill="#073B4C">MONSTER</text>
+  <text x="645" y="385" text-anchor="middle" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="900" font-size="108" fill="#EF476F">MAKER!</text>
+  <text x="645" y="494" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-weight="700" font-size="42" fill="#073B4C">YOUR VERY OWN MONSTER ADVENTURE</text>
+  <rect x="90" y="620" width="1110" height="1580" rx="76" fill="#EAF8FF" stroke="#073B4C" stroke-width="12"/>
+  <rect x="132" y="665" width="1026" height="125" rx="54" fill="#FFFFFF"/><text x="645" y="748" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="44" fill="#073B4C">PICK YOUR MONSTER!</text>
+  <g transform="translate(270 890) scale(.9)">
+    <path d="M288 295 365 128l80 152 92-179 90 194 115-124-38 232" fill="#EF476F" stroke="#073B4C" stroke-width="28" stroke-linejoin="round"/>
+    <path d="M198 565c0-203 131-340 314-340s314 137 314 340c0 165-141 293-314 293S198 730 198 565Z" fill="#06D6A0" stroke="#073B4C" stroke-width="34"/>
+    <ellipse cx="390" cy="522" rx="68" ry="88" fill="#FFF8E8" stroke="#073B4C" stroke-width="17"/><ellipse cx="634" cy="522" rx="68" ry="88" fill="#FFF8E8" stroke="#073B4C" stroke-width="17"/><circle cx="407" cy="537" r="28" fill="#073B4C"/><circle cx="617" cy="537" r="28" fill="#073B4C"/><circle cx="295" cy="641" r="34" fill="#EF476F"/><circle cx="729" cy="641" r="34" fill="#EF476F"/><path d="M438 641c43 54 107 54 150 0" fill="none" stroke="#073B4C" stroke-width="25" stroke-linecap="round"/>
+  </g>
+  <rect x="155" y="1710" width="445" height="340" rx="46" fill="#FFFFFF" stroke="#EF476F" stroke-width="10"/><rect x="690" y="1710" width="445" height="340" rx="46" fill="#FFFFFF" stroke="#118AB2" stroke-width="10"/>
+  <circle cx="375" cy="1850" r="96" fill="#FFD166" stroke="#073B4C" stroke-width="12"/><circle cx="910" cy="1850" r="96" fill="#B388EB" stroke="#073B4C" stroke-width="12"/>
+  <text x="375" y="2002" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="36" font-weight="900" fill="#073B4C">PICK A SHAPE</text><text x="910" y="2002" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="36" font-weight="900" fill="#073B4C">MAKE IT YOURS</text>
+  <rect x="250" y="2315" width="790" height="156" rx="72" fill="#06D6A0" stroke="#073B4C" stroke-width="12"/><text x="645" y="2419" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="64" fill="#073B4C">MAKE • PLAY • SHOW OFF</text>
+  <path d="m260 2600 24 55 60 5-46 39 14 58-52-32-52 32 14-58-46-39 60-5Z" fill="#EF476F"/><path d="m1030 2580 22 50 55 5-42 36 13 53-48-29-47 29 13-53-42-36 55-5Z" fill="#118AB2"/>
+</svg>

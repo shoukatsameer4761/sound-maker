@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect width="1024" height="500" rx="24" fill="#FFF8E8"/>
+  <circle cx="820" cy="255" r="206" fill="#DCCBFF"/>
+  <circle cx="904" cy="84" r="20" fill="#FFD166"/><path d="m738 75 12 28 31 3-24 20 7 30-26-16-26 16 7-30-24-20 31-3Z" fill="#EF476F"/>
+  <g transform="translate(660 76) scale(.42)">
+    <path d="M288 295 365 128l80 152 92-179 90 194 115-124-38 232" fill="#EF476F" stroke="#073B4C" stroke-width="28" stroke-linejoin="round"/>
+    <path d="M198 565c0-203 131-340 314-340s314 137 314 340c0 165-141 293-314 293S198 730 198 565Z" fill="#06D6A0" stroke="#073B4C" stroke-width="34"/>
+    <ellipse cx="390" cy="522" rx="68" ry="88" fill="#FFF8E8" stroke="#073B4C" stroke-width="17"/><ellipse cx="634" cy="522" rx="68" ry="88" fill="#FFF8E8" stroke="#073B4C" stroke-width="17"/><circle cx="407" cy="537" r="28" fill="#073B4C"/><circle cx="617" cy="537" r="28" fill="#073B4C"/><path d="M438 641c43 54 107 54 150 0" fill="none" stroke="#073B4C" stroke-width="25" stroke-linecap="round"/>
+  </g>
+  <text x="68" y="190" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="900" font-size="61" fill="#073B4C" letter-spacing="1">MONSTER</text>
+  <text x="68" y="264" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="900" font-size="61" fill="#EF476F" letter-spacing="1">MAKER!</text>
+  <text x="72" y="323" font-family="Trebuchet MS, sans-serif" font-weight="700" font-size="25" fill="#073B4C">MAKE • PLAY • SHOW OFF</text>
+  <rect x="68" y="366" width="254" height="66" rx="30" fill="#06D6A0" stroke="#073B4C" stroke-width="6"/><text x="103" y="410" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="30" fill="#073B4C">PLAY TODAY!</text>
+  <circle cx="576" cy="354" r="42" fill="#FFD166" stroke="#073B4C" stroke-width="7"/><circle cx="576" cy="354" r="12" fill="#073B4C"/>
+  <path d="M468 97c-26-27-58-10-55 15 3 24 31 36 55 54 24-18 52-30 55-54 3-25-29-42-55-15Z" fill="#EF476F" stroke="#073B4C" stroke-width="7"/>
+</svg>

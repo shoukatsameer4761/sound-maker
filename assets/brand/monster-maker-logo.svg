@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330">
+  <g transform="translate(24 14) scale(.29)">
+    <circle cx="512" cy="512" r="490" fill="#FFD166"/>
+    <path d="M288 295 365 128l80 152 92-179 90 194 115-124-38 232" fill="#EF476F" stroke="#073B4C" stroke-width="28" stroke-linejoin="round"/>
+    <path d="M198 565c0-203 131-340 314-340s314 137 314 340c0 165-141 293-314 293S198 730 198 565Z" fill="#06D6A0" stroke="#073B4C" stroke-width="34"/>
+    <ellipse cx="390" cy="522" rx="68" ry="88" fill="#FFF8E8" stroke="#073B4C" stroke-width="17"/><ellipse cx="634" cy="522" rx="68" ry="88" fill="#FFF8E8" stroke="#073B4C" stroke-width="17"/><circle cx="407" cy="537" r="28" fill="#073B4C"/><circle cx="617" cy="537" r="28" fill="#073B4C"/><path d="M438 641c43 54 107 54 150 0" fill="none" stroke="#073B4C" stroke-width="25" stroke-linecap="round"/>
+  </g>
+  <text x="340" y="151" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="900" font-size="82" fill="#073B4C" letter-spacing="2">MONSTER</text>
+  <text x="340" y="248" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-weight="900" font-size="82" fill="#EF476F" letter-spacing="2">MAKER!</text>
+</svg>
