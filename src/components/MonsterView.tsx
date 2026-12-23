@@ -1,24 +1,51 @@
 import React, { memo } from 'react';
 import { View } from 'react-native';
-import Svg, { Circle, Ellipse, Path, Rect, Polygon } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Path, Polygon } from 'react-native-svg';
 import { Monster } from '../context/GameContext';
+import { theme } from '../constants/theme';
 
-function MonsterViewBase({ monster, size = 230 }: { monster: Monster; size?: number }) {
-  const isTall = monster.body === 'tall'; const rx = monster.body === 'round' ? 98 : monster.body === 'fluffy' ? 82 : 90;
+function CreatureViewBase({ monster, size = 230 }: { monster: Monster; size?: number }) {
+  const isBird = monster.body === 'bird';
+  const isBunny = monster.body === 'bunny';
+  const isBear = monster.body === 'bear';
+  const outline = theme.colors.navy;
   return <View style={{ width: size, height: size * 1.12, alignItems: 'center', justifyContent: 'center' }}>
     <Svg width={size} height={size * 1.12} viewBox="0 0 220 245">
-      {monster.arms % 3 === 0 && <><Path d="M46 140 Q14 125 19 166 Q25 184 50 171" fill={monster.color} stroke="#073B4C" strokeWidth="7" strokeLinecap="round"/><Path d="M174 140 Q206 125 201 166 Q195 184 170 171" fill={monster.color} stroke="#073B4C" strokeWidth="7" strokeLinecap="round"/></>}
-      {monster.body === 'fluffy' && <><Circle cx="61" cy="92" r="30" fill={monster.color}/><Circle cx="159" cy="92" r="30" fill={monster.color}/><Circle cx="48" cy="124" r="27" fill={monster.color}/><Circle cx="172" cy="124" r="27" fill={monster.color}/></>}
-      <Ellipse cx="110" cy="137" rx={rx} ry={isTall ? 100 : 88} fill={monster.color} stroke="#073B4C" strokeWidth="7"/>
-      {monster.hat % 3 === 0 && <><Path d="M78 58 L97 21 L109 57 L124 17 L144 59Z" fill="#EF476F" stroke="#073B4C" strokeWidth="6" strokeLinejoin="round"/><Circle cx="97" cy="22" r="7" fill="#FFD166"/><Circle cx="124" cy="18" r="7" fill="#FFD166"/></>}
-      {monster.hat % 3 === 1 && <><Path d="M66 73 Q110 3 154 73Z" fill="#FFD166" stroke="#073B4C" strokeWidth="6"/><Circle cx="110" cy="38" r="8" fill="#EF476F"/></>}
-      {monster.hat % 3 === 2 && <><Rect x="65" y="56" width="90" height="17" rx="8" fill="#118AB2" stroke="#073B4C" strokeWidth="5"/><Path d="M80 59 L87 34 L97 58 M124 58 L136 34 L141 59" fill="#06D6A0" stroke="#073B4C" strokeWidth="5" strokeLinejoin="round"/></>}
-      {monster.eyes % 3 === 0 ? <><Ellipse cx="82" cy="118" rx="20" ry="26" fill="white" stroke="#073B4C" strokeWidth="4"/><Ellipse cx="138" cy="118" rx="20" ry="26" fill="white" stroke="#073B4C" strokeWidth="4"/><Circle cx="88" cy="121" r="8" fill="#073B4C"/><Circle cx="132" cy="121" r="8" fill="#073B4C"/></> : monster.eyes % 3 === 1 ? <><Path d="M64 120 Q81 98 98 120 M122 120 Q139 98 156 120" fill="none" stroke="#073B4C" strokeWidth="8" strokeLinecap="round"/><Circle cx="81" cy="124" r="6" fill="#073B4C"/><Circle cx="139" cy="124" r="6" fill="#073B4C"/></> : <><Circle cx="82" cy="119" r="18" fill="white" stroke="#073B4C" strokeWidth="4"/><Circle cx="138" cy="119" r="18" fill="white" stroke="#073B4C" strokeWidth="4"/><Circle cx="82" cy="119" r="8" fill="#073B4C"/><Circle cx="138" cy="119" r="8" fill="#073B4C"/><Path d="M72 106 L92 132 M128 106 L148 132" stroke="#073B4C" strokeWidth="3"/></>}
-      <Circle cx="64" cy="151" r="9" fill="#EF476F" opacity=".65"/><Circle cx="156" cy="151" r="9" fill="#EF476F" opacity=".65"/>
-      {monster.mouth % 3 === 0 ? <Path d="M91 153 Q110 177 129 153" fill="none" stroke="#073B4C" strokeWidth="6" strokeLinecap="round"/> : monster.mouth % 3 === 1 ? <Ellipse cx="110" cy="160" rx="12" ry="17" fill="#073B4C"/> : <><Path d="M91 157 Q110 171 129 157" fill="none" stroke="#073B4C" strokeWidth="6" strokeLinecap="round"/><Path d="M105 166 L115 166 L110 175Z" fill="#EF476F"/></>}
-      {monster.arms % 3 === 1 && <><Path d="M50 151 L24 174 M170 151 L196 174" stroke="#073B4C" strokeWidth="8" strokeLinecap="round"/><Circle cx="22" cy="177" r="12" fill="#FFD166" stroke="#073B4C" strokeWidth="4"/><Circle cx="198" cy="177" r="12" fill="#FFD166" stroke="#073B4C" strokeWidth="4"/></>}
-      {monster.arms % 3 === 2 && <><Path d="M50 145 Q20 105 21 82 M170 145 Q200 105 199 82" stroke="#073B4C" strokeWidth="8" strokeLinecap="round"/><Polygon points="10,79 20,58 30,79 48,83 30,94 20,112 12,94 0,88" fill="#FFD166"/><Polygon points="190,79 200,58 210,79 220,83 202,94 200,112 190,94 178,88" fill="#FFD166"/></>}
+      {monster.tail % 3 === 0 && <><Path d={isBird ? 'M166 157 Q205 137 200 104 Q183 120 169 119Z' : 'M166 151 Q213 136 203 101 Q191 121 168 121Z'} fill={monster.color} stroke={outline} strokeWidth="6" strokeLinejoin="round"/><Path d="M185 132q18-8 16-25" fill="none" stroke={theme.colors.paper} strokeWidth="8" strokeLinecap="round"/></>}
+      {monster.tail % 3 === 1 && <><Path d="M162 151q52-42 44 8-5 30-43 18Z" fill={monster.color} stroke={outline} strokeWidth="6"/><Path d="M185 153q20-20 21 4" fill="none" stroke={theme.colors.paper} strokeWidth="9" strokeLinecap="round"/></>}
+      {monster.tail % 3 === 2 && <><Path d="M163 155q38-38 51-11 10 24-45 38Z" fill={theme.colors.coral} stroke={outline} strokeWidth="6"/><Path d="m181 153 23-9m-28 20 33-1m-40 10 30 8" stroke={theme.colors.yellow} strokeWidth="5" strokeLinecap="round"/></>}
+      {monster.wings % 3 === 0 && <><Path d="M50 139Q17 120 18 160q3 23 35 24M170 139q33-19 32 21-3 23-35 24" fill={monster.color} stroke={outline} strokeWidth="7" strokeLinecap="round"/></>}
+      {monster.wings % 3 === 1 && <><Path d="M53 145Q12 117 25 91q22 8 35 37-9-43 10-50 18 23 7 65M167 145q41-28 28-54-22 8-35 37 9-43-10-50-18 23-7 65" fill="#FFF8E8" stroke={outline} strokeWidth="6" strokeLinejoin="round"/></>}
+      {monster.wings % 3 === 2 && <><Path d="M52 145q-42-10-37 18 4 22 43 15m110-33q42-10 37 18-4 22-43 15" fill={theme.colors.yellow} stroke={outline} strokeWidth="6"/><Path d="m23 159 21 8m-16-21 20 15m149-2 21-8m-16 21 20-15" stroke={theme.colors.coral} strokeWidth="5" strokeLinecap="round"/></>}
+
+      {isBear && <><Circle cx="55" cy="78" r="30" fill={monster.color} stroke={outline} strokeWidth="6"/><Circle cx="165" cy="78" r="30" fill={monster.color} stroke={outline} strokeWidth="6"/><Circle cx="55" cy="78" r="12" fill={theme.colors.coral}/><Circle cx="165" cy="78" r="12" fill={theme.colors.coral}/></>}
+      {isBunny && <><Ellipse cx="77" cy="63" rx="20" ry="52" transform="rotate(-12 77 63)" fill={monster.color} stroke={outline} strokeWidth="6"/><Ellipse cx="143" cy="63" rx="20" ry="52" transform="rotate(12 143 63)" fill={monster.color} stroke={outline} strokeWidth="6"/><Ellipse cx="77" cy="62" rx="8" ry="34" transform="rotate(-12 77 62)" fill={theme.colors.coral}/><Ellipse cx="143" cy="62" rx="8" ry="34" transform="rotate(12 143 62)" fill={theme.colors.coral}/></>}
+      {monster.body === 'fox' && <><Path d="M43 95 50 38 91 73M177 95l-7-57-41 35" fill={monster.color} stroke={outline} strokeWidth="7" strokeLinejoin="round"/><Path d="m59 70 4-20 16 17m82 3-4-20-16 17" fill={theme.colors.coral}/></>}
+      <Ellipse cx="110" cy={isBird ? 142 : 137} rx={isBird ? 77 : isBear ? 84 : 82} ry={isBird ? 78 : 85} fill={monster.color} stroke={outline} strokeWidth="7"/>
+      {isBird && <><Path d="M54 130q-25 3-31 25 24-3 38-17m105-8q25 3 31 25-24-3-38-17" fill="#FFF8E8" stroke={outline} strokeWidth="5" strokeLinejoin="round"/><Path d="M100 155q10-11 20 0l-10 17Z" fill={theme.colors.orange} stroke={outline} strokeWidth="4" strokeLinejoin="round"/><Path d="M84 211v8m52-8v8m-62 0h21m31 0h21" stroke={outline} strokeWidth="6" strokeLinecap="round"/></>}
+      {!isBird && monster.ears % 5 === 0 && !isBunny && !isBear && <><Path d="M48 103 53 48l43 39m28 0 43-39 5 55" fill={monster.color} stroke={outline} strokeWidth="6" strokeLinejoin="round"/><Path d="m62 82 3-20 17 16m73 4-3-20-17 16" fill={theme.colors.coral}/></>}
+      {!isBird && monster.ears % 5 === 1 && <><Circle cx="48" cy="89" r="25" fill={monster.color} stroke={outline} strokeWidth="6"/><Circle cx="172" cy="89" r="25" fill={monster.color} stroke={outline} strokeWidth="6"/><Circle cx="48" cy="89" r="10" fill={theme.colors.coral}/><Circle cx="172" cy="89" r="10" fill={theme.colors.coral}/></>}
+      {!isBird && monster.ears % 5 === 2 && <><Path d="M48 103 55 49l39 40m34 0 39-40 7 54" fill={monster.color} stroke={outline} strokeWidth="6" strokeLinejoin="round"/><Path d="m62 83 4-18 15 14m77 4-4-18-15 14" fill="#FFF8E8"/></>}
+      {!isBird && monster.ears % 5 === 3 && <><Path d="M75 76q-18-50 4-54 24-2 21 52m22 2q-3-54 21-52 22 4 4 54" fill={theme.colors.yellow} stroke={outline} strokeWidth="6"/><Circle cx="84" cy="38" r="5" fill={theme.colors.coral}/><Circle cx="137" cy="38" r="5" fill={theme.colors.coral}/></>}
+      {!isBird && monster.ears % 5 === 4 && <><Path d="M51 98q-6-48 17-48t26 48m32 0q3-48 26-48t17 48" fill={theme.colors.coral} stroke={outline} strokeWidth="6"/><Circle cx="68" cy="63" r="6" fill={theme.colors.yellow}/><Circle cx="152" cy="63" r="6" fill={theme.colors.yellow}/></>}
+
+      {isBunny && <Ellipse cx="110" cy="178" rx="19" ry="13" fill="#FFF8E8" stroke={outline} strokeWidth="4"/>}
+      {isBear && <Ellipse cx="110" cy="156" rx="27" ry="21" fill="#FFF8E8" stroke={outline} strokeWidth="4"/>}
+      <Ellipse cx="82" cy="119" rx="19" ry="24" fill="#FFF8E8" stroke={outline} strokeWidth="4"/><Ellipse cx="138" cy="119" rx="19" ry="24" fill="#FFF8E8" stroke={outline} strokeWidth="4"/><Circle cx="87" cy="122" r="8" fill={outline}/><Circle cx="133" cy="122" r="8" fill={outline}/>
+      {monster.eyes % 5 === 1 && <><Path d="M64 112q17-20 34 0m24 0q17-20 34 0" fill="none" stroke={outline} strokeWidth="5" strokeLinecap="round"/><Path d="m69 101-4-6m14 1-1-7m50 7 1-7m14 12 4-6" stroke={outline} strokeWidth="3" strokeLinecap="round"/></>}
+      {monster.eyes % 5 === 2 && <><Path d="M59 115h45m12 0h45m-57 0 6-3m-6 3-6-3" fill="none" stroke={theme.colors.blue} strokeWidth="4" strokeLinecap="round"/><Path d="M67 119q0-13 15-13t15 13m26 0q0-13 15-13t15 13" fill="none" stroke={theme.colors.blue} strokeWidth="4"/></>}
+      {monster.eyes % 5 === 3 && <><Path d="m87 115 2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Zm46 0 2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z" fill={theme.colors.yellow}/></>}
+      {monster.eyes % 5 === 4 && <><Path d="M64 119q18-22 36 0m28 0q10 9 20 0" fill="none" stroke={outline} strokeWidth="6" strokeLinecap="round"/><Circle cx="82" cy="123" r="6" fill={outline}/></>}
+      <Circle cx="63" cy="151" r="10" fill={theme.colors.coral} opacity=".65"/><Circle cx="157" cy="151" r="10" fill={theme.colors.coral} opacity=".65"/>
+      {!isBird && monster.mouth % 5 === 0 && <><Ellipse cx="110" cy={isBear ? 151 : 157} rx="9" ry="7" fill={outline}/><Path d="M110 164q-12 15-23 0m23 0q12 15 23 0" fill="none" stroke={outline} strokeWidth="5" strokeLinecap="round"/></>}
+      {!isBird && monster.mouth % 5 === 1 && <><Path d="M89 156q21 18 42 0" fill="none" stroke={outline} strokeWidth="6" strokeLinecap="round"/><Path d="M103 166h14v5q-7 8-14 0Z" fill={theme.colors.coral}/></>}
+      {!isBird && monster.mouth % 5 === 2 && <><Ellipse cx="110" cy="159" rx="12" ry="16" fill={outline}/><Ellipse cx="110" cy="166" rx="6" ry="5" fill={theme.colors.coral}/></>}
+      {!isBird && monster.mouth % 5 === 3 && <><Path d="M90 158q20 10 40 0" fill="none" stroke={outline} strokeWidth="6" strokeLinecap="round"/><Path d="M102 161q8-12 16 0-8 10-16 0Z" fill={theme.colors.coral}/></>}
+      {!isBird && monster.mouth % 5 === 4 && <><Path d="M89 157q21 18 42 0" fill="none" stroke={outline} strokeWidth="6" strokeLinecap="round"/><Path d="m99 161 8 0-4 12Zm22 0-8 0 4 12Z" fill={theme.colors.paper} stroke={outline} strokeWidth="2"/></>}
+      {monster.ears % 5 === 4 && !isBird && <><Path d="M62 150h-14m17 9H48m110-9h14m-17 9h14" stroke={outline} strokeWidth="3" strokeLinecap="round"/></>}
+      {isBird && <><Path d="M95 166q15 9 30 0" fill="none" stroke={outline} strokeWidth="4" strokeLinecap="round"/><Circle cx="106" cy="158" r="3" fill={outline}/></>}
+      {monster.ears % 5 === 3 && <Polygon points="110,37 116,48 128,50 119,58 121,70 110,64 99,70 101,58 92,50 104,48" fill={theme.colors.yellow} stroke={outline} strokeWidth="3"/>}
     </Svg>
   </View>;
 }
-export const MonsterView = memo(MonsterViewBase);
+export const MonsterView = memo(CreatureViewBase);

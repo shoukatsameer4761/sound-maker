@@ -1,9 +1,9 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { soundManager } from '../utils/soundManager';
 
-export type Body = 'blob' | 'fluffy' | 'tall' | 'round';
-export type Monster = { body: Body; color: string; eyes: number; mouth: number; hat: number; arms: number };
-const initial: Monster = { body: 'blob', color: '#06D6A0', eyes: 0, mouth: 0, hat: 0, arms: 0 };
+export type Body = 'fox' | 'bunny' | 'bear' | 'bird';
+export type Monster = { body: Body; color: string; eyes: number; mouth: number; ears: number; wings: number; tail: number };
+const initial: Monster = { body: 'fox', color: '#FF9F1C', eyes: 0, mouth: 0, ears: 0, wings: 0, tail: 0 };
 type GameValue = { monster: Monster; setPart: <K extends keyof Monster>(key: K, value: Monster[K]) => void; reset: () => void; muted: boolean; toggleMuted: () => void };
 const GameContext = createContext<GameValue | null>(null);
 export function GameProvider({ children }: React.PropsWithChildren) {
